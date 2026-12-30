@@ -1,0 +1,37 @@
+item,text,annotator,label
+s01,التطبيق رائع,amina,positive
+s01,التطبيق رائع,ben,positive
+s01,التطبيق رائع,sara,positive
+s02,ምርቱ በጣም ጥሩ ነው,amina,positive
+s02,ምርቱ በጣም ጥሩ ነው,ben,positive
+s02,ምርቱ በጣም ጥሩ ነው,sara,positive
+s03,The delivery was late again,amina,negative
+s03,The delivery was late again,ben,negative
+s03,The delivery was late again,sara,negative
+s04,لا بأس به,amina,neutral
+s04,لا بأس به,ben,positive
+s04,لا بأس به,sara,neutral
+s05,"It works, I guess",amina,neutral
+s05,"It works, I guess",ben,positive
+s05,"It works, I guess",sara,negative
+s06,አልወደድኩትም,amina,negative
+s06,አልወደድኩትም,ben,negative
+s06,አልወደድኩትም,sara,negative
+s07,الخدمة سيئة جدا,amina,negative
+s07,الخدمة سيئة جدا,ben,negative
+s07,الخدمة سيئة جدا,sara,negative
+s08,Arrived on Tuesday,amina,neutral
+s08,Arrived on Tuesday,ben,neutral
+s08,Arrived on Tuesday,sara,neutral
+s09,ዋጋው ውድ ነው,amina,negative
+s09,ዋጋው ውድ ነው,ben,neutral
+s09,ዋጋው ውድ ነው,sara,negative
+s10,Best purchase this year,amina,positive
+s10,Best purchase this year,ben,positive
+s10,Best purchase this year,sara,positive
+s11,"Great, another update that breaks everything",amina,negative
+s11,"Great, another update that breaks everything",ben,positive
+s11,"Great, another update that breaks everything",sara,negative
+s12,السعر مناسب,amina,positive
+s12,السعر مناسب,ben,positive
+s12,السعر مناسب,sara,neutral

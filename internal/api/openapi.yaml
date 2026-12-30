@@ -1,0 +1,590 @@
+openapi: 3.0.3
+info:
+  title: annotation-api
+  version: "1"
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+  description: |
+    Send labels as people make them, and ask how much the annotators agree, which
+    items need a second look and whose work has changed.
+
+    Every request carries a key as `Authorization: Bearer <key>`. Creating a
+    project returns its key, which works for that project only. The admin key
+    manages projects and works everywhere.
+
+    A score is `null` where it is undefined, for example when every label is the same.
+servers:
+  - url: /
+security:
+  - key: []
+tags:
+  - name: Labels
+  - name: Results
+  - name: Projects
+    description: These need the admin key.
+  - name: Service
+
+paths:
+  /v1/projects/{project}/labels:
+    parameters:
+      - $ref: "#/components/parameters/project"
+    post:
+      tags: [Labels]
+      operationId: addLabels
+      summary: Send labels
+      description: |
+        Up to 10,000 labels and 8 MB in one request. Either all of them are stored or none.
+
+        To correct a label, send the new one for the same item and annotator. The
+        latest `labeled_at` counts, and the old label stays in the item's history.
+
+        It is safe to send a batch again. A label that is already there, or that
+        has no `labeled_at` and repeats what the annotator already says, is counted
+        as unchanged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [labels]
+              additionalProperties: false
+              properties:
+                labels:
+                  type: array
+                  minItems: 1
+                  maxItems: 10000
+                  items:
+                    $ref: "#/components/schemas/NewLabel"
+            example:
+              labels:
+                - {item: s01, annotator: amina, label: positive, labeled_at: "2026-12-28T09:30:00Z"}
+                - {item: s01, annotator: ben, label: neutral}
+          text/csv:
+            schema:
+              type: string
+              description: |
+                A header row with `item`, `annotator` and `label`, and optionally
+                `labeled_at`. Other columns are ignored, and rows with a blank label are
+                skipped. These are the files that labelcheck reads.
+            example: |
+              item,annotator,label
+              s01,amina,positive
+              s01,ben,neutral
+      responses:
+        "200":
+          description: The batch was stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [received, stored, unchanged]
+                additionalProperties: false
+                properties:
+                  received: {type: integer}
+                  stored: {type: integer}
+                  unchanged: {type: integer, description: Labels that were already there.}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+        "413": {$ref: "#/components/responses/Problem"}
+        "415": {$ref: "#/components/responses/Problem"}
+        "422": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/items/{item}:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/item"
+    get:
+      tags: [Labels]
+      operationId: getItem
+      summary: Read one item with its full history
+      responses:
+        "200":
+          description: The labels that count now, and everything that was ever said.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [item, labels, history]
+                additionalProperties: false
+                properties:
+                  item: {type: string}
+                  labels: {$ref: "#/components/schemas/LabelsByAnnotator"}
+                  history:
+                    type: array
+                    items:
+                      type: object
+                      required: [annotator, label, labeled_at, received_at]
+                      additionalProperties: false
+                      properties:
+                        annotator: {type: string}
+                        label: {type: string, nullable: true, description: "`null` where the label was withdrawn."}
+                        labeled_at: {type: string, format: date-time}
+                        received_at: {type: string, format: date-time}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/items/{item}/labels/{annotator}:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/item"
+      - name: annotator
+        in: path
+        required: true
+        schema: {type: string}
+    delete:
+      tags: [Labels]
+      operationId: withdrawLabel
+      summary: Withdraw a label
+      description: The label no longer counts, and stays in the item's history.
+      responses:
+        "204": {description: The label was withdrawn.}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/report:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/asOf"
+      - $ref: "#/components/parameters/threshold"
+    get:
+      tags: [Results]
+      operationId: getReport
+      summary: Get the full quality report
+      description: The fields and values are the ones `labelcheck --format json` gives for the same labels.
+      responses:
+        "200":
+          description: The report.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Report"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/review:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/asOf"
+      - $ref: "#/components/parameters/threshold"
+      - name: limit
+        in: query
+        schema: {type: integer, minimum: 1, maximum: 500, default: 50}
+      - name: offset
+        in: query
+        schema: {type: integer, minimum: 0, default: 0}
+    get:
+      tags: [Results]
+      operationId: getReview
+      summary: List the items that need a second look
+      description: Items below the threshold, starting with the ones people disagreed on most.
+      responses:
+        "200":
+          description: One page of items.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [threshold, total, items]
+                additionalProperties: false
+                properties:
+                  threshold: {type: number}
+                  total: {type: integer, description: Items on all pages together.}
+                  items:
+                    type: array
+                    items: {$ref: "#/components/schemas/ItemResult"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/drift:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/asOf"
+      - name: window_days
+        in: query
+        description: Length of the recent period, which ends at `as_of`.
+        schema: {type: integer, minimum: 1, maximum: 365, default: 7}
+      - name: baseline_days
+        in: query
+        description: Length of the period before it.
+        schema: {type: integer, minimum: 1, maximum: 3650, default: 28}
+      - name: min_items
+        in: query
+        description: Shared items an annotator needs in each period.
+        schema: {type: integer, minimum: 2, maximum: 100000, default: 20}
+      - name: min_drop
+        in: query
+        description: Smallest fall in agreement that counts.
+        schema: {type: number, minimum: 0, maximum: 1, default: 0.1}
+    get:
+      tags: [Results]
+      operationId: getDrift
+      summary: Find annotators whose work has changed
+      description: |
+        Compares each annotator's recent agreement with their own past. A fall has to
+        be at least `min_drop` and larger than chance would explain.
+
+        A drifting annotator drags down everyone who shares items with them. So the
+        largest fall is flagged first, that person's labels are set aside, and the
+        others are measured again. The numbers of everyone who is not drifting are
+        therefore the ones without the drifting annotators.
+      responses:
+        "200":
+          description: Every annotator, drifting ones first.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [as_of, window_days, baseline_days, min_items, min_drop, annotators]
+                additionalProperties: false
+                properties:
+                  as_of: {type: string, format: date-time}
+                  window_days: {type: integer}
+                  baseline_days: {type: integer}
+                  min_items: {type: integer}
+                  min_drop: {type: number}
+                  annotators:
+                    type: array
+                    items:
+                      type: object
+                      required: [annotator, status, baseline, recent, change]
+                      additionalProperties: false
+                      properties:
+                        annotator: {type: string}
+                        status: {type: string, enum: [drifting, steady, not_enough_data]}
+                        baseline: {$ref: "#/components/schemas/Period"}
+                        recent: {$ref: "#/components/schemas/Period"}
+                        change: {type: number, nullable: true, description: Recent agreement less the baseline.}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/history:
+    parameters:
+      - $ref: "#/components/parameters/project"
+      - $ref: "#/components/parameters/asOf"
+      - name: bucket
+        in: query
+        schema: {type: string, enum: [day, week], default: week}
+    get:
+      tags: [Results]
+      operationId: getHistory
+      summary: Get agreement over time
+      description: |
+        Days start at midnight UTC and weeks on a Monday. Buckets without shared
+        items are left out. A label counts on the day the annotator first gave it,
+        also when it was corrected later.
+      responses:
+        "200":
+          description: Agreement for the project and for each annotator.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [bucket, overall, by_annotator]
+                additionalProperties: false
+                properties:
+                  bucket: {type: string, enum: [day, week]}
+                  overall: {$ref: "#/components/schemas/Points"}
+                  by_annotator:
+                    type: array
+                    items:
+                      type: object
+                      required: [annotator, points]
+                      additionalProperties: false
+                      properties:
+                        annotator: {type: string}
+                        points: {$ref: "#/components/schemas/Points"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects:
+    get:
+      tags: [Projects]
+      operationId: listProjects
+      summary: List projects
+      responses:
+        "200":
+          description: Every project, without its key.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [projects]
+                additionalProperties: false
+                properties:
+                  projects:
+                    type: array
+                    items: {$ref: "#/components/schemas/Project"}
+        "401": {$ref: "#/components/responses/Problem"}
+    post:
+      tags: [Projects]
+      operationId: createProject
+      summary: Create a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              additionalProperties: false
+              properties:
+                name: {type: string, pattern: "^[a-z0-9][a-z0-9-]{0,62}$"}
+                level: {$ref: "#/components/schemas/Level"}
+                threshold: {type: number, minimum: 0, maximum: 1, default: 0.67}
+            example: {name: reviews, level: nominal}
+      responses:
+        "201":
+          description: The project with its key, which is shown only this once.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Project"}
+        "400": {$ref: "#/components/responses/Problem"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "409": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}:
+    parameters:
+      - $ref: "#/components/parameters/project"
+    delete:
+      tags: [Projects]
+      operationId: deleteProject
+      summary: Delete a project and all of its labels
+      responses:
+        "204": {description: Everything was deleted.}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /v1/projects/{project}/key:
+    parameters:
+      - $ref: "#/components/parameters/project"
+    post:
+      tags: [Projects]
+      operationId: replaceKey
+      summary: Replace a project's key
+      description: The old key stops working at once.
+      responses:
+        "200":
+          description: The project with its new key, which is shown only this once.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Project"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+
+  /healthz:
+    get:
+      tags: [Service]
+      operationId: health
+      summary: Check that the server runs
+      security: []
+      responses:
+        "200": {$ref: "#/components/responses/Status"}
+  /readyz:
+    get:
+      tags: [Service]
+      operationId: ready
+      summary: Check that the server can reach its database
+      security: []
+      responses:
+        "200": {$ref: "#/components/responses/Status"}
+        "503": {$ref: "#/components/responses/Status"}
+
+components:
+  securitySchemes:
+    key:
+      type: http
+      scheme: bearer
+
+  parameters:
+    project:
+      name: project
+      in: path
+      required: true
+      schema: {type: string}
+    item:
+      name: item
+      in: path
+      required: true
+      description: The item's name. Encode a slash as `%2F`.
+      schema: {type: string}
+    asOf:
+      name: as_of
+      in: query
+      description: Answer as if it were this moment. The default is now.
+      schema: {type: string, format: date-time}
+    threshold:
+      name: threshold
+      in: query
+      description: Flag items below this agreement. The default is the project's own.
+      schema: {type: number, minimum: 0, maximum: 1}
+
+  responses:
+    Problem:
+      description: What went wrong.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [error]
+            additionalProperties: false
+            properties:
+              error:
+                type: object
+                required: [code, message]
+                additionalProperties: false
+                properties:
+                  code:
+                    type: string
+                    enum: [bad_request, unauthorized, not_found, exists, too_large, unsupported_media_type, invalid_labels, internal]
+                  message: {type: string}
+                  details:
+                    type: array
+                    description: The first 20 labels that were refused.
+                    items:
+                      type: object
+                      required: [at, message]
+                      additionalProperties: false
+                      properties:
+                        at: {type: string, example: "labels[3]"}
+                        message: {type: string}
+    Status:
+      description: The state of the service.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status: {type: string}
+
+  schemas:
+    Level:
+      type: string
+      enum: [nominal, ordinal, interval]
+      default: nominal
+      description: |
+        `nominal` for categories, `ordinal` for ratings and `interval` for
+        measurements. The last two need numbers.
+    NewLabel:
+      type: object
+      required: [item, annotator, label]
+      additionalProperties: false
+      properties:
+        item: {type: string, minLength: 1, maxLength: 200}
+        annotator: {type: string, minLength: 1, maxLength: 100}
+        label:
+          description: A category, or a number at the ordinal and interval levels.
+          oneOf:
+            - {type: string, minLength: 1, maxLength: 200}
+            - {type: number}
+        labeled_at:
+          type: string
+          format: date-time
+          description: When the label was made. The default is now.
+    LabelsByAnnotator:
+      type: object
+      additionalProperties: {type: string}
+      example: {amina: positive, ben: neutral}
+    Score:
+      type: number
+      nullable: true
+    Project:
+      type: object
+      required: [name, level, threshold, created_at]
+      additionalProperties: false
+      properties:
+        name: {type: string}
+        level: {$ref: "#/components/schemas/Level"}
+        threshold: {type: number}
+        created_at: {type: string, format: date-time}
+        key: {type: string, description: Only present when the key is new.}
+    ItemResult:
+      type: object
+      required: [item, labels, agreement, majority]
+      additionalProperties: false
+      properties:
+        item: {type: string}
+        labels: {$ref: "#/components/schemas/LabelsByAnnotator"}
+        agreement: {type: number, description: Share of annotator pairs that chose the same label.}
+        majority: {type: string, nullable: true, description: "`null` when labels tie for first place."}
+    Period:
+      type: object
+      required: [items, agreement]
+      additionalProperties: false
+      properties:
+        items: {type: integer}
+        agreement: {$ref: "#/components/schemas/Score"}
+    Points:
+      type: array
+      items:
+        type: object
+        required: [start, items, agreement]
+        additionalProperties: false
+        properties:
+          start: {type: string, format: date-time}
+          items: {type: integer}
+          agreement: {type: number}
+    Report:
+      type: object
+      required: [level, threshold, items, annotators, labels, alpha, percent_agreement, flagged, single_label_items, by_annotator, pairs, confusions]
+      additionalProperties: false
+      properties:
+        level: {$ref: "#/components/schemas/Level"}
+        threshold: {type: number}
+        items: {type: integer}
+        annotators: {type: integer}
+        labels: {type: integer}
+        alpha:
+          type: number
+          nullable: true
+          description: Krippendorff's alpha. 0.8 and above is reliable, and 0.667 to 0.8 supports tentative conclusions.
+        percent_agreement: {$ref: "#/components/schemas/Score"}
+        flagged:
+          type: array
+          items: {$ref: "#/components/schemas/ItemResult"}
+        single_label_items:
+          type: array
+          description: Items that only one person labeled, so agreement cannot be checked.
+          items: {type: string}
+        by_annotator:
+          type: array
+          items:
+            type: object
+            required: [annotator, labeled, agreement]
+            additionalProperties: false
+            properties:
+              annotator: {type: string}
+              labeled: {type: integer}
+              agreement: {$ref: "#/components/schemas/Score"}
+        pairs:
+          type: array
+          items:
+            type: object
+            required: [first, second, shared, kappa]
+            additionalProperties: false
+            properties:
+              first: {type: string}
+              second: {type: string}
+              shared: {type: integer, description: Items that both labeled.}
+              kappa: {type: number, nullable: true, description: Cohen's kappa.}
+        confusions:
+          type: array
+          items:
+            type: object
+            required: [labels, count]
+            additionalProperties: false
+            properties:
+              labels:
+                type: array
+                minItems: 2
+                maxItems: 2
+                items: {type: string}
+              count: {type: integer}

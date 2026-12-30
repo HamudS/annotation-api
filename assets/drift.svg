@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 444" role="img" aria-label="Daily agreement of five invented annotators. Only ben is flagged as drifting." font-family="ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">
+<g transform="translate(0 0)"><rect x=".5" y=".5" width="379" height="213" rx="14" fill="#fbe9e4" stroke="#f0cdc5"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1b211f">ben</text><text x="360" y="32" text-anchor="end" font-size="13" font-weight="600" fill="#c8372d">▼ Drifting</text>
+<text x="20" y="55" font-size="14" fill="#5c6562"><tspan font-weight="700" fill="#1b211f">87%</tspan> before, <tspan font-weight="700" fill="#1b211f">51%</tspan> in the last 7 days</text>
+<rect x="299.6" y="78" width="62.4" height="104" fill="#f3cfc8"/>
+<path d="M50 182H362" stroke="#f0cdc5"/><text x="44" y="186" text-anchor="end" font-size="11" fill="#5c6562">0%</text>
+<path d="M50 130.0H362" stroke="#f0cdc5"/><text x="44" y="134.0" text-anchor="end" font-size="11" fill="#5c6562">50%</text>
+<path d="M50 78H362" stroke="#f0cdc5"/><text x="44" y="82" text-anchor="end" font-size="11" fill="#5c6562">100%</text>
+<polyline fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round" points="51.7,100.3 60.6,98.0 69.5,101.6 78.4,92.9 87.3,88.4 96.2,82.0 105.1,89.1 114.1,86.7 123.0,86.0 131.9,107.7 140.8,90.0 149.7,82.3 158.6,90.0 167.5,106.4 176.5,92.9 185.4,81.2 194.3,81.7 203.2,98.0 212.1,90.2 221.0,102.0 229.9,93.3 238.9,94.0 247.8,89.1 256.7,84.9 265.6,88.4 274.5,96.6 283.4,82.3 292.3,84.5 301.3,109.2 310.2,126.3 319.1,118.9 328.0,143.9 336.9,126.9 345.8,144.2 354.7,139.5"/><circle cx="354.7" cy="139.5" r="5" fill="#c8372d" stroke="#fffefa" stroke-width="2"/>
+<text x="50" y="200" font-size="11" fill="#5c6562">5 weeks ago</text><text x="362" y="200" text-anchor="end" font-size="11" fill="#5c6562">Today</text></g>
+<g transform="translate(396 0)"><rect x=".5" y=".5" width="379" height="213" rx="14" fill="#fffefa" stroke="#e3dfd3"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1b211f">sara</text><text x="360" y="32" text-anchor="end" font-size="13" font-weight="400" fill="#5c6562">✓ Steady</text>
+<text x="20" y="55" font-size="14" fill="#5c6562"><tspan font-weight="700" fill="#1b211f">88%</tspan> before, <tspan font-weight="700" fill="#1b211f">84%</tspan> in the last 7 days</text>
+<rect x="299.6" y="78" width="62.4" height="104" fill="#efece2"/>
+<path d="M50 182H362" stroke="#e3dfd3"/><text x="44" y="186" text-anchor="end" font-size="11" fill="#5c6562">0%</text>
+<path d="M50 130.0H362" stroke="#e3dfd3"/><text x="44" y="134.0" text-anchor="end" font-size="11" fill="#5c6562">50%</text>
+<path d="M50 78H362" stroke="#e3dfd3"/><text x="44" y="82" text-anchor="end" font-size="11" fill="#5c6562">100%</text>
+<polyline fill="none" stroke="#17806f" stroke-width="2" stroke-linejoin="round" points="51.7,94.0 60.6,108.3 69.5,102.0 78.4,82.7 87.3,86.0 96.2,89.1 105.1,94.0 114.1,87.5 123.0,92.9 131.9,97.5 140.8,90.0 149.7,88.4 158.6,86.0 167.5,88.9 176.5,87.5 185.4,81.2 194.3,92.4 203.2,92.2 212.1,87.5 221.0,102.3 229.9,88.9 238.9,91.9 247.8,90.0 256.7,95.3 265.6,78.0 274.5,83.2 283.4,81.5 292.3,86.7 301.3,99.4 310.2,102.0 319.1,95.3 328.0,106.0 336.9,108.3 345.8,98.8 354.7,102.5"/><circle cx="354.7" cy="102.5" r="5" fill="#17806f" stroke="#fffefa" stroke-width="2"/>
+<text x="50" y="200" font-size="11" fill="#5c6562">5 weeks ago</text><text x="362" y="200" text-anchor="end" font-size="11" fill="#5c6562">Today</text></g>
+<g transform="translate(792 0)"><rect x=".5" y=".5" width="379" height="213" rx="14" fill="#fffefa" stroke="#e3dfd3"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1b211f">amina</text><text x="360" y="32" text-anchor="end" font-size="13" font-weight="400" fill="#5c6562">✓ Steady</text>
+<text x="20" y="55" font-size="14" fill="#5c6562"><tspan font-weight="700" fill="#1b211f">84%</tspan> before, <tspan font-weight="700" fill="#1b211f">83%</tspan> in the last 7 days</text>
+<rect x="299.6" y="78" width="62.4" height="104" fill="#efece2"/>
+<path d="M50 182H362" stroke="#e3dfd3"/><text x="44" y="186" text-anchor="end" font-size="11" fill="#5c6562">0%</text>
+<path d="M50 130.0H362" stroke="#e3dfd3"/><text x="44" y="134.0" text-anchor="end" font-size="11" fill="#5c6562">50%</text>
+<path d="M50 78H362" stroke="#e3dfd3"/><text x="44" y="82" text-anchor="end" font-size="11" fill="#5c6562">100%</text>
+<polyline fill="none" stroke="#17806f" stroke-width="2" stroke-linejoin="round" points="51.7,86.0 60.6,104.0 69.5,91.0 78.4,102.0 87.3,82.7 96.2,86.7 105.1,78.0 114.1,92.9 123.0,104.0 131.9,97.5 140.8,89.1 149.7,91.9 158.6,94.2 167.5,85.4 176.5,89.6 185.4,78.0 194.3,86.0 203.2,104.0 212.1,95.3 221.0,102.3 229.9,96.9 238.9,86.7 247.8,104.0 256.7,106.4 265.6,106.0 274.5,102.8 283.4,78.0 292.3,86.7 301.3,87.5 310.2,112.7 319.1,98.0 328.0,100.8 336.9,117.0 345.8,102.3 354.7,105.5"/><circle cx="354.7" cy="105.5" r="5" fill="#17806f" stroke="#fffefa" stroke-width="2"/>
+<text x="50" y="200" font-size="11" fill="#5c6562">5 weeks ago</text><text x="362" y="200" text-anchor="end" font-size="11" fill="#5c6562">Today</text></g>
+<g transform="translate(0 230)"><rect x=".5" y=".5" width="379" height="213" rx="14" fill="#fffefa" stroke="#e3dfd3"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1b211f">dawit</text><text x="360" y="32" text-anchor="end" font-size="13" font-weight="400" fill="#5c6562">✓ Steady</text>
+<text x="20" y="55" font-size="14" fill="#5c6562"><tspan font-weight="700" fill="#1b211f">86%</tspan> before, <tspan font-weight="700" fill="#1b211f">88%</tspan> in the last 7 days</text>
+<rect x="299.6" y="78" width="62.4" height="104" fill="#efece2"/>
+<path d="M50 182H362" stroke="#e3dfd3"/><text x="44" y="186" text-anchor="end" font-size="11" fill="#5c6562">0%</text>
+<path d="M50 130.0H362" stroke="#e3dfd3"/><text x="44" y="134.0" text-anchor="end" font-size="11" fill="#5c6562">50%</text>
+<path d="M50 78H362" stroke="#e3dfd3"/><text x="44" y="82" text-anchor="end" font-size="11" fill="#5c6562">100%</text>
+<polyline fill="none" stroke="#17806f" stroke-width="2" stroke-linejoin="round" points="51.7,99.4 60.6,95.3 69.5,98.8 78.4,88.9 87.3,87.2 96.2,91.9 105.1,87.8 114.1,98.0 123.0,98.8 131.9,104.0 140.8,78.0 149.7,84.9 158.6,98.8 167.5,82.0 176.5,90.2 185.4,85.4 194.3,82.3 203.2,97.5 212.1,104.0 221.0,84.9 229.9,96.6 238.9,90.2 247.8,91.0 256.7,96.6 265.6,96.6 274.5,109.2 283.4,84.5 292.3,82.7 301.3,95.3 310.2,98.0 319.1,102.0 328.0,104.0 336.9,104.0 345.8,97.5 354.7,92.2"/><circle cx="354.7" cy="92.2" r="5" fill="#17806f" stroke="#fffefa" stroke-width="2"/>
+<text x="50" y="200" font-size="11" fill="#5c6562">5 weeks ago</text><text x="362" y="200" text-anchor="end" font-size="11" fill="#5c6562">Today</text></g>
+<g transform="translate(396 230)"><rect x=".5" y=".5" width="379" height="213" rx="14" fill="#fffefa" stroke="#e3dfd3"/>
+<text x="20" y="32" font-size="17" font-weight="700" fill="#1b211f">lina</text><text x="360" y="32" text-anchor="end" font-size="13" font-weight="400" fill="#5c6562">✓ Steady</text>
+<text x="20" y="55" font-size="14" fill="#5c6562"><tspan font-weight="700" fill="#1b211f">84%</tspan> before, <tspan font-weight="700" fill="#1b211f">86%</tspan> in the last 7 days</text>
+<rect x="299.6" y="78" width="62.4" height="104" fill="#efece2"/>
+<path d="M50 182H362" stroke="#e3dfd3"/><text x="44" y="186" text-anchor="end" font-size="11" fill="#5c6562">0%</text>
+<path d="M50 130.0H362" stroke="#e3dfd3"/><text x="44" y="134.0" text-anchor="end" font-size="11" fill="#5c6562">50%</text>
+<path d="M50 78H362" stroke="#e3dfd3"/><text x="44" y="82" text-anchor="end" font-size="11" fill="#5c6562">100%</text>
+<polyline fill="none" stroke="#17806f" stroke-width="2" stroke-linejoin="round" points="51.7,95.3 60.6,100.3 69.5,117.0 78.4,95.3 87.3,87.8 96.2,95.3 105.1,98.8 114.1,84.5 123.0,122.6 131.9,100.8 140.8,100.8 149.7,84.9 158.6,105.7 167.5,88.4 176.5,86.7 185.4,78.0 194.3,88.4 203.2,104.0 212.1,104.0 221.0,100.3 229.9,87.5 238.9,83.8 247.8,88.4 256.7,96.4 265.6,96.2 274.5,91.0 283.4,78.0 292.3,91.9 301.3,96.6 310.2,108.6 319.1,99.4 328.0,99.7 336.9,101.6 345.8,88.4 354.7,113.8"/><circle cx="354.7" cy="113.8" r="5" fill="#17806f" stroke="#fffefa" stroke-width="2"/>
+<text x="50" y="200" font-size="11" fill="#5c6562">5 weeks ago</text><text x="362" y="200" text-anchor="end" font-size="11" fill="#5c6562">Today</text></g>
+</svg>

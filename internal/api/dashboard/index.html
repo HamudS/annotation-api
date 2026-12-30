@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Annotation agreement</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<main id="welcome" class="welcome" hidden>
+  <img src="icon.svg" alt="" width="56" height="56">
+  <h1>Do your annotators agree?</h1>
+  <p>Open a project to see how far its labels can be trusted, whose work has changed and which items need a second look.</p>
+  <form id="open">
+    <label>Project <input name="project" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="reviews"></label>
+    <label>Key <input name="key" type="password" required autocomplete="off" placeholder="ak_…"></label>
+    <button>Open project</button>
+    <p id="open-error" class="error" role="alert"></p>
+  </form>
+  <p class="hint">The key stays in this browser tab. The API is described in <a href="openapi.yaml">openapi.yaml</a>.</p>
+</main>
+
+<div id="project" hidden>
+  <header class="bar">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <h1 id="name"></h1>
+    <span id="sample" class="tag" hidden>Sample data, all invented</span>
+    <span class="grow"></span>
+    <label class="as-of">As of <input id="as-of" type="date"></label>
+    <button id="now" class="quiet">Now</button>
+    <button id="close" class="quiet">Close project</button>
+  </header>
+
+  <main class="page">
+    <section class="lead">
+      <div>
+        <h2 id="headline"></h2>
+        <p id="subline"></p>
+      </div>
+      <dl id="stats" class="stats"></dl>
+    </section>
+    <p id="stale" class="error" role="alert"></p>
+
+    <section>
+      <div class="section-head">
+        <h2>Annotators</h2>
+        <p>Agreement with the others, day by day. The shaded part is the last 7 days.</p>
+      </div>
+      <div id="annotators" class="annotators"></div>
+      <details><summary>Show the numbers</summary><div id="annotators-table" class="scroll"></div></details>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Worth a second look</h2>
+        <p id="review-note"></p>
+      </div>
+      <div id="review" class="scroll"></div>
+      <button id="more" class="quiet" hidden>Show more</button>
+    </section>
+
+    <div class="split">
+      <section>
+        <div class="section-head">
+          <h2>Labels that get mixed up</h2>
+          <p>How often two people gave one item these two labels.</p>
+        </div>
+        <div id="confusions"></div>
+      </section>
+      <section>
+        <div class="section-head">
+          <h2>Pair by pair</h2>
+          <p>Cohen's kappa for each two people. 1 is full agreement, 0 is chance.</p>
+        </div>
+        <div id="pairs" class="scroll"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="item" aria-labelledby="item-name">
+  <form method="dialog"><button class="quiet" aria-label="Close">Close</button></form>
+  <h2 id="item-name"></h2>
+  <ol id="item-history" class="timeline"></ol>
+</dialog>
+
+<div id="tip" class="tip" role="status" hidden></div>
+</body>
+</html>
